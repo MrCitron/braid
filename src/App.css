@@ -1,0 +1,750 @@
+:root {
+  /* Palette taken from the application icon: deep indigo, periwinkle blue, violet, gold. */
+  --indigo-900: #1b2160;
+  --indigo-700: #3b2c93;
+  --blue: #8fb4ff;
+  --violet: #b79cff;
+  --gold: #ffc857;
+
+  --bg: #f4f5fc;
+  --column-bg: #e6e8f7;
+  --card-bg: #ffffff;
+  --card-border: #cdd1ec;
+  --text: #1c1f3d;
+  --text-muted: #5a5f86;
+  --border: #b3b8dc;
+  --accent: #3b2c93;
+  --accent-text: #ffffff;
+  --error: #b3261e;
+  --ok: #1a7f37;
+  --info: #3b2c93;
+  --col-backlog: #8a90b8;
+  --col-in-progress: #4a7ae8;
+  --col-testing: #8a63e0;
+  --col-done: #1a7f37;
+
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12142e;
+    --column-bg: #1a1d45;
+    --card-bg: #252958;
+    --card-border: #3a3f78;
+    --text: #eef0ff;
+    --text-muted: #a9aedb;
+    --border: #4d5391;
+    --accent: #8fb4ff;
+    --accent-text: #12142e;
+    --error: #ff8a80;
+    --ok: #56d364;
+    --info: #8fb4ff;
+    --col-backlog: #7b82b5;
+    --col-in-progress: #8fb4ff;
+    --col-testing: #b79cff;
+    --col-done: #56d364;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+main.center {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.error {
+  color: var(--error);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: var(--column-bg);
+}
+
+.column h2 {
+  margin: 4px 4px 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.column h2 small {
+  margin-left: 4px;
+  font-size: 12px;
+}
+
+.card {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.iid {
+  margin-right: 4px;
+  color: var(--text-muted);
+}
+
+.notice {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card .open {
+  align-self: flex-start;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0008;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 520px;
+  max-width: calc(100vw - 32px);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.dialog h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.dialog small {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row input {
+  flex: 1;
+}
+
+.row.actions {
+  justify-content: flex-end;
+}
+
+input,
+select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+header select {
+  padding: 6px 8px;
+  max-width: 220px;
+}
+
+.backdrop.top {
+  z-index: 10;
+}
+
+.dialog {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.grow {
+  flex: 1;
+  font-weight: 400;
+}
+
+.repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+button.danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.notice button {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.column.over {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+.card[draggable="true"] {
+  cursor: grab;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  padding: 1px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+button.icon {
+  padding: 2px 6px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.mrs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.mr-summary {
+  width: 100%;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mr-summary.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+button.chip {
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+button.chip.opened {
+  color: var(--info);
+  border-color: var(--info);
+}
+
+button.chip.merged {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+button.chip.draft {
+  border-style: dashed;
+}
+
+.setup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 520px;
+  max-width: calc(100vw - 32px);
+}
+
+.setup label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+details.help {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  font-size: 13px;
+}
+
+details.help summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details.help ol,
+details.help ul {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+details.help li {
+  margin: 4px 0;
+}
+
+button.copy {
+  padding: 1px 8px;
+  font-size: 11px;
+}
+
+/* Sidebar */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 220px;
+  flex-shrink: 0;
+  padding: 12px 8px;
+  box-sizing: border-box;
+  border-right: 1px solid var(--card-border);
+  background: var(--column-bg);
+  transition: width 0.15s ease;
+  overflow: hidden;
+}
+
+.app.collapsed .sidebar {
+  width: 52px;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.app.collapsed .sidebar-head {
+  justify-content: center;
+}
+
+.app.collapsed .sidebar-head h1 {
+  display: none;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.project-select {
+  margin-bottom: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.app.collapsed .project-select,
+.app.collapsed .nav-label,
+.app.collapsed .user,
+.app.collapsed .side-hint {
+  display: none;
+}
+
+button.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border-color: transparent;
+  background: transparent;
+  text-align: left;
+  white-space: nowrap;
+}
+
+button.nav:hover:not(:disabled) {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+}
+
+.app.collapsed button.nav {
+  justify-content: center;
+}
+
+.nav-icon {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.user {
+  padding: 4px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.side-hint {
+  margin: 0;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  font-size: 12px;
+}
+
+.side-hint button {
+  margin-top: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.empty {
+  margin: auto;
+  color: var(--text-muted);
+}
+
+/* Floating notifications: they must not push the board around. */
+.toasts {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(640px, calc(100% - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 10px 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  box-shadow: 0 4px 16px #0004;
+  pointer-events: auto;
+  animation: toast-in 0.15s ease-out;
+}
+
+.toast.error {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.toast button.icon {
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Column header with the New Epic button */
+.column-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+button.add {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Collapsible MR summary */
+button.mr-summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.chevron {
+  width: 10px;
+}
+
+/* Theme: the sidebar keeps the icon's deep indigo in both color schemes. */
+.sidebar {
+  border-right: none;
+  background: linear-gradient(170deg, var(--indigo-900), var(--indigo-700));
+  color: #eef0ff;
+}
+
+.sidebar h1 {
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.sidebar button.icon,
+.sidebar button.nav {
+  color: #eef0ff;
+}
+
+.sidebar button.icon {
+  background: transparent;
+  border-color: transparent;
+}
+
+.sidebar button.icon:hover:not(:disabled),
+button.nav:hover:not(:disabled) {
+  background: #ffffff1f;
+  border-color: transparent;
+}
+
+.sidebar .nav-icon {
+  color: var(--blue);
+}
+
+.sidebar button.nav:disabled .nav-icon {
+  color: inherit;
+}
+
+.sidebar .project-select {
+  border-color: #ffffff33;
+  background: #ffffff1a;
+  color: #fff;
+}
+
+.sidebar .project-select option {
+  color: #1c1f3d;
+}
+
+.sidebar .user {
+  color: #c6cbf5;
+}
+
+.sidebar .side-hint {
+  border-color: var(--gold);
+  background: #ffffff14;
+  color: #fff;
+}
+
+.sidebar .side-hint button {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #2b2150;
+  font-weight: 600;
+}
+
+/* Columns: a colored top edge per status. */
+.column {
+  border-top: 3px solid var(--col-color, var(--border));
+}
+
+.column[data-col="backlog"] {
+  --col-color: var(--col-backlog);
+}
+.column[data-col="in-progress"] {
+  --col-color: var(--col-in-progress);
+}
+.column[data-col="testing"] {
+  --col-color: var(--col-testing);
+}
+.column[data-col="done"] {
+  --col-color: var(--col-done);
+}
+
+.column h2 {
+  color: var(--text);
+}
+
+.column h2 small {
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--col-color);
+  color: #fff;
+  font-weight: 600;
+}
+
+.card {
+  border-left: 3px solid var(--col-color, var(--card-border));
+  box-shadow: 0 1px 2px #1b216014;
+}
+
+.card .iid {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+button.add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #2b2150;
+  font-weight: 600;
+}
+
+button.add:hover:not(:disabled) {
+  filter: brightness(1.05);
+  border-color: var(--gold);
+}
+
+.card .open {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge {
+  border-color: var(--col-done);
+  color: var(--col-done);
+}
+
+.toast {
+  border-left: 4px solid var(--accent);
+}
+
+.toast.error {
+  border-left-color: var(--error);
+}
+
+details.help summary {
+  color: var(--accent);
+}
