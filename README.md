@@ -27,6 +27,7 @@ Working directory of a project:
 
 ## Requirements
 
+- A Mac with Apple silicon (macOS first; Intel is not supported).
 - GitLab with Epics (Premium or Ultimate).
 - `git` and an SSH key configured for GitLab (repos are cloned over SSH).
 - [Claude Code](https://claude.com/claude-code) installed (`claude` in the `PATH`).

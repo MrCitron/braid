@@ -12,7 +12,7 @@ The changelog is generated from commit subjects, so use [Conventional Commits](h
 2. Open **Actions > Release > Run workflow** on the `main` branch.
 3. Enter the next semantic version, with or without the `v` prefix, for example `v0.2.0`.
 4. Review the generated release commit and the created Git tag.
-5. Review the GitHub release: its description is the changelog entry, and it carries the macOS artifacts (`.dmg` and zipped `.app`, universal Apple silicon + Intel).
+5. Review the GitHub release: its description is the changelog entry, and it carries the macOS artifacts (`.dmg` and zipped `.app`, Apple silicon only).
 
 The workflow, in order:
 
@@ -20,7 +20,7 @@ The workflow, in order:
 - generates a `CHANGELOG.md` entry from the non-merge commit subjects since the latest reachable version tag (the first release has no previous tag, so it covers the whole history);
 - updates the version in `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` and `src-tauri/tauri.conf.json`;
 - commits the release metadata to `main` and pushes an annotated `vMAJOR.MINOR.PATCH` tag;
-- builds the tagged source;
+- builds the tagged source on a macOS Apple silicon runner (Intel Macs are not supported);
 - creates the GitHub release with the changelog entry as its body.
 
 The workflow needs repository write permission and only runs on the default branch. If `main` is protected, allow GitHub Actions to push to it.

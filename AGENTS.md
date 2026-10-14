@@ -4,7 +4,7 @@ Guidance for AI coding agents (Claude Code, opencode, Codex, Cursor...) working 
 
 ## What BrAId is
 
-A desktop application (Tauri 2: Rust backend + React/TypeScript UI, macOS first) to work on several tasks in parallel on multi-repo projects with AI agents.
+A desktop application (Tauri 2: Rust backend + React/TypeScript UI, macOS on Apple silicon first; Intel is not supported) to work on several tasks in parallel on multi-repo projects with AI agents.
 
 - It lists the Epics of a GitLab group as a kanban board.
 - Opening an Epic creates a local task directory with one git worktree per selected repo, then starts an AI coding agent (Claude Code) in an external terminal.
