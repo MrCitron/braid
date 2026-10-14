@@ -1,6 +1,6 @@
 [package]
 name = "braid"
-version = "0.1.0"
+version = "0.0.0"
 description = "Multi-tasking on multi-repo projects with AI agents: a kanban of GitLab epics, one isolated git worktree per repo and task, and Claude Code in your terminal."
 authors = ["Metin OSMAN"]
 license = "MIT"

@@ -40,6 +40,7 @@ There is no test suite yet: before finishing a change, run `npx tsc --noEmit` an
 | `src/*Dialog.tsx`, `RepoPicker.tsx`, `GitLabAppHelp.tsx` | Dialogs and helpers |
 | `src/i18n.tsx` | Translations (English and French) |
 | `src/App.css` | Styles and theme (CSS variables) |
+| `scripts/release.mjs`, `.github/workflows/` | Release automation and CI |
 
 ## Rules
 
@@ -103,6 +104,8 @@ Application settings live in `~/Library/Application Support/com.metinosman.braid
 - Forcing a card back to the backlog (with deletion of the local task).
 - Self-hosted GitLab (the instance is hardcoded).
 
-## Commits
+## Commits and releases
 
-Short imperative subject in English. Do not add `Co-Authored-By` trailers unless the maintainer asks.
+- Commit subjects follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat(scope): ...`, `fix: ...`, `docs: ...`), in English and imperative mood: the changelog is generated from them.
+- Do not edit `CHANGELOG.md` or version numbers in a feature or fix change; the `Release` workflow does it. See [docs/RELEASING.md](docs/RELEASING.md).
+- Do not add `Co-Authored-By` trailers unless the maintainer asks.

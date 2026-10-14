@@ -59,6 +59,8 @@ Open a project at launch: `npm run tauri dev -- -- /path/to/project.braid`.
 npm run tauri build
 ```
 
+Packaged builds are published on the [Releases](../../releases) page; see [docs/RELEASING.md](docs/RELEASING.md) for how a release is made.
+
 The `.braid` file association (double-click) only works in the packaged application.
 
 ## Translating
