@@ -60,6 +60,8 @@ const en = {
   "column.done": "Done",
 
   "epic.open": "Open",
+  "epic.openInGitLab": "Open Epic in GitLab",
+  "epic.openInGitLabWithIid": "Open Epic &{iid} in GitLab",
   "epic.preparing": "Preparing…",
   "epic.archivedBadge": "task archived",
   "epic.clean": "Clean up the archived task",
@@ -131,7 +133,7 @@ const en = {
   "project.working": "Working…",
   "project.moveTitle": "Move the project directory",
   "project.moveMessage":
-    "Do you want to move your sources from\n{from}\nto\n{to}?\n\nThe worktrees will be repaired. Claude Code conversations already opened in tasks can no longer be resumed with --continue (the path changes).",
+    "Do you want to move your sources from\n{from}\nto\n{to}?\n\nThe worktrees will be repaired. Agent conversations already opened in tasks can no longer be resumed with --continue (the path changes).",
   "project.moveOk": "Move",
   "project.removeTitle": "Remove the project",
   "project.removeMessage":
@@ -190,8 +192,14 @@ const en = {
   "prefs.terminalPlaceholder": "/Applications/Ghostty.app or path of a binary",
   "prefs.browse": "Browse…",
   "prefs.terminalHint":
-    "With a custom terminal only the directory is opened: run claude yourself.",
+    "With a custom terminal only the directory is opened: run your AI agent yourself.",
   "prefs.pickTerminalTitle": "Terminal (application or binary)",
+  "prefs.harness": "AI agent used to open an Epic",
+  "prefs.harnessCustom": "Custom",
+  "prefs.harnessCommand": "Agent command",
+  "prefs.harnessPlaceholder": "codex or gemini -i {prompt}",
+  "prefs.harnessHint":
+    "Command run in the task directory. Use {prompt} where the initial prompt should go, or omit it to append the prompt at the end.",
 
   "errors.notSignedIn": "Not signed in",
   "errors.sessionExpired": "Session expired, sign in again",
@@ -227,6 +235,8 @@ const en = {
     "A task exists for this Epic: it cannot go back to the backlog",
   "errors.terminalNotConfigured": "Terminal path not configured",
   "errors.unknownTerminal": "Unknown terminal: {terminal}",
+  "errors.harnessNotConfigured": "Agent command not configured",
+  "errors.unknownHarness": "Unknown agent: {harness}",
   "errors.clientIdMissing": "GitLab application ID not configured",
   "errors.clientIdInvalid": "The application ID must not contain spaces",
 } as const;
@@ -282,6 +292,8 @@ const fr: Record<Key, string> = {
   "column.done": "Terminé",
 
   "epic.open": "Ouvrir",
+  "epic.openInGitLab": "Ouvrir l'Epic sur GitLab",
+  "epic.openInGitLabWithIid": "Ouvrir l'Epic &{iid} sur GitLab",
   "epic.preparing": "Préparation…",
   "epic.archivedBadge": "task archivée",
   "epic.clean": "Nettoyer la task archivée",
@@ -353,7 +365,7 @@ const fr: Record<Key, string> = {
   "project.working": "En cours…",
   "project.moveTitle": "Déplacer le dossier du projet",
   "project.moveMessage":
-    "Voulez-vous déplacer vos sources depuis\n{from}\nvers\n{to} ?\n\nLes worktrees seront réparés. Les conversations Claude Code déjà ouvertes dans les tâches ne pourront plus être reprises avec --continue (le chemin change).",
+    "Voulez-vous déplacer vos sources depuis\n{from}\nvers\n{to} ?\n\nLes worktrees seront réparés. Les conversations déjà ouvertes dans les tâches ne pourront plus être reprises avec --continue (le chemin change).",
   "project.moveOk": "Déplacer",
   "project.removeTitle": "Retirer le projet",
   "project.removeMessage":
@@ -415,8 +427,14 @@ const fr: Record<Key, string> = {
     "/Applications/Ghostty.app ou chemin d'un binaire",
   "prefs.browse": "Parcourir…",
   "prefs.terminalHint":
-    "Avec un terminal personnalisé, seul le dossier est ouvert : lancez claude vous-même.",
+    "Avec un terminal personnalisé, seul le dossier est ouvert : lancez votre agent vous-même.",
   "prefs.pickTerminalTitle": "Terminal (application ou binaire)",
+  "prefs.harness": "Agent IA utilisé pour ouvrir une Epic",
+  "prefs.harnessCustom": "Personnalisé",
+  "prefs.harnessCommand": "Commande de l'agent",
+  "prefs.harnessPlaceholder": "codex ou gemini -i {prompt}",
+  "prefs.harnessHint":
+    "Commande exécutée dans le dossier de la task. Utilisez {prompt} là où le prompt initial doit être inséré, ou omettez-le pour l'ajouter en fin de commande.",
 
   "errors.notSignedIn": "Non connecté",
   "errors.sessionExpired": "Session expirée, reconnectez-vous",
@@ -453,6 +471,8 @@ const fr: Record<Key, string> = {
     "Une task existe pour cette Epic : retour au backlog impossible",
   "errors.terminalNotConfigured": "Chemin du terminal non configuré",
   "errors.unknownTerminal": "Terminal inconnu : {terminal}",
+  "errors.harnessNotConfigured": "Commande de l'agent non configurée",
+  "errors.unknownHarness": "Agent inconnu : {harness}",
   "errors.clientIdMissing": "Identifiant d'application GitLab non configuré",
   "errors.clientIdInvalid": "L'identifiant d'application ne doit pas contenir d'espaces",
 };

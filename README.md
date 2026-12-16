@@ -2,7 +2,7 @@
 
 Multi-tasking on multi-repo projects with AI agents.
 
-BrAId shows the Epics of a GitLab group as a kanban board. Opening an Epic creates an isolated local environment (one `git worktree` per repo of the project) and starts [Claude Code](https://claude.com/claude-code) in your terminal, ready to work on it. Several Epics can move forward in parallel without getting in each other's way.
+BrAId shows the Epics of a GitLab group as a kanban board. Opening an Epic creates an isolated local environment (one `git worktree` per repo of the project) and starts an AI coding agent ([Claude Code](https://claude.com/claude-code), [OpenCode](https://opencode.ai), or a custom command) in your terminal, ready to work on it. Several Epics can move forward in parallel without getting in each other's way.
 
 Desktop application built with [Tauri](https://tauri.app) and React. macOS first. The interface is available in English and French.
 
@@ -10,8 +10,8 @@ Desktop application built with [Tauri](https://tauri.app) and React. macOS first
 
 - **Kanban**: the columns (Backlog, In progress, Testing, Done) are scoped labels `status::*` on the Epics. Dragging a card updates the label in GitLab. The labels are always the English ones (`status::in-progress`...), whatever the language of the interface, so switching language never changes what is stored in GitLab.
 - **Project**: a working directory bound to a GitLab group, described by a `<name>.braid` file (name, group, selected repos). Double-clicking this file opens the application on the project.
-- **Task**: opening an Epic creates `tasks/<iid>-<slug>/` with one worktree per selected repo, all on the branch `<iid>-<slug>`, then a terminal (iTerm2, Terminal.app or custom) running `claude`.
-- **Merge requests**: Claude opens them from every changed repo, with the Epic reference (`group&iid`) in the description. The cards show the state of the linked MRs.
+- **Task**: opening an Epic creates `tasks/<iid>-<slug>/` with one worktree per selected repo, all on the branch `<iid>-<slug>`, then a terminal (iTerm2, Terminal.app or custom) running the configured AI agent (`claude`, `opencode`, or a custom command).
+- **Merge requests**: the agent opens them from every changed repo, with the Epic reference (`group&iid`) in the description. The cards show the state of the linked MRs.
 - **Archiving**: moving an Epic to Done offers to archive its task (`tasks/archived/`). The broom button then deletes the worktrees, the local branches and the directory, unless some work is unsaved.
 
 Working directory of a project:
@@ -30,7 +30,7 @@ Working directory of a project:
 - A Mac with Apple silicon (macOS first; Intel is not supported).
 - GitLab with Epics (Premium or Ultimate).
 - `git` and an SSH key configured for GitLab (repos are cloned over SSH).
-- [Claude Code](https://claude.com/claude-code) installed (`claude` in the `PATH`).
+- At least one supported AI coding CLI installed in your `PATH` (for example [Claude Code](https://claude.com/claude-code) or [OpenCode](https://opencode.ai)).
 - To develop: Node.js, Rust and the [Tauri prerequisites](https://tauri.app/start/prerequisites/).
 
 ## GitLab setup

@@ -4,11 +4,12 @@ use std::{
 };
 
 use serde::Serialize;
+use serde_json::json;
 use tauri::{AppHandle, Emitter};
 use tokio::{process::Command, sync::Semaphore, task::JoinSet};
 
 use crate::{
-    error::coded,
+    error::{coded, coded_with},
     gitlab::{self, Epic, Project},
     project::{ProjectConfig, slugify},
     settings::Settings,
@@ -16,7 +17,6 @@ use crate::{
 };
 
 const SYNC_CONCURRENCY: usize = 4;
-const CLAUDE_PROMPT: &str = "Read CONTEXT.md and CLAUDE.md, then help me work on this Epic.";
 
 #[derive(Serialize, Clone)]
 pub struct RepoReport {
@@ -190,7 +190,7 @@ async fn create_worktree(repo_dir: &Path, dest: &Path, branch: &str) -> Result<(
     Ok(())
 }
 
-// CONTEXT.md and CLAUDE.md are read by the agent, not by the user: they are always in English.
+// CONTEXT.md, CLAUDE.md and AGENTS.md are read by the agent, not by the user: they are always in English.
 fn context_md(epic: &Epic, branch: &str, repos: &[String]) -> String {
     let reference = format!("{}&{}", epic.group_path, epic.iid);
     let repo_list: String = repos.iter().map(|r| format!("- `{r}`\n")).collect();
@@ -211,7 +211,7 @@ fn context_md(epic: &Epic, branch: &str, repos: &[String]) -> String {
     )
 }
 
-fn claude_md(group: &str) -> String {
+fn instructions_md(group: &str) -> String {
     format!(
         "# Epic workspace\n\n\
          This directory holds one git worktree per repo of the `{group}` group, all on the same branch.\n\
@@ -229,6 +229,48 @@ fn claude_md(group: &str) -> String {
          so that GitLab links the MR to the Epic.\n\
          Finish by listing the MRs you created with their URLs.\n"
     )
+}
+
+fn harness_command(settings: &Settings, is_new: bool) -> Result<String, String> {
+    let instructions_file = match settings.harness.as_str() {
+        "claude" => "CLAUDE.md",
+        _ => "AGENTS.md",
+    };
+    let prompt = format!(
+        "Read CONTEXT.md and {instructions_file}, then help me work on this Epic."
+    );
+    let quoted_prompt = terminal::sh_quote(&prompt);
+    match settings.harness.as_str() {
+        "claude" => Ok(if is_new {
+            format!("claude {quoted_prompt}")
+        } else {
+            format!("claude --continue || claude {quoted_prompt}")
+        }),
+        "opencode" => Ok(if is_new {
+            format!("opencode --standalone --prompt {quoted_prompt}")
+        } else {
+            format!(
+                "if opencode --standalone session list --format json -n 500 2>/dev/null | grep -Fq \"\\\"directory\\\": \\\"$(pwd -P)\\\"\"; then opencode --standalone --continue; else opencode --standalone --prompt {quoted_prompt}; fi"
+            )
+        }),
+        "custom" => {
+            let cmd = settings
+                .harness_command
+                .as_deref()
+                .map(str::trim)
+                .filter(|c| !c.is_empty())
+                .ok_or_else(|| coded("errors.harnessNotConfigured"))?;
+            if cmd.contains("{prompt}") {
+                Ok(cmd.replace("{prompt}", &quoted_prompt))
+            } else {
+                Ok(format!("{cmd} {quoted_prompt}"))
+            }
+        }
+        other => Err(coded_with(
+            "errors.unknownHarness",
+            json!({ "harness": other }),
+        )),
+    }
 }
 
 pub async fn open_epic(
@@ -288,19 +330,22 @@ pub async fn open_epic(
     tokio::fs::write(task_dir.join("CONTEXT.md"), context_md(epic, &branch, &available))
         .await
         .map_err(|e| e.to_string())?;
-    let claude_md_path = task_dir.join("CLAUDE.md");
-    if !claude_md_path.exists() {
-        tokio::fs::write(&claude_md_path, claude_md(group))
-            .await
-            .map_err(|e| e.to_string())?;
+    let instruction_files: &[&str] = match settings.harness.as_str() {
+        "claude" => &["CLAUDE.md"],
+        "opencode" => &["AGENTS.md"],
+        _ => &["AGENTS.md", "CLAUDE.md"],
+    };
+    let instructions = instructions_md(group);
+    for file in instruction_files {
+        let path = task_dir.join(file);
+        if !path.exists() {
+            tokio::fs::write(&path, &instructions)
+                .await
+                .map_err(|e| e.to_string())?;
+        }
     }
 
-    let prompt = format!("'{}'", CLAUDE_PROMPT.replace('\'', r"'\''"));
-    let command = if is_new {
-        format!("claude {prompt}")
-    } else {
-        format!("claude --continue || claude {prompt}")
-    };
+    let command = harness_command(settings, is_new)?;
     terminal::open(settings, &task_dir, &command).await?;
 
     Ok(OpenReport {

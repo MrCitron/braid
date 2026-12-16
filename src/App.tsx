@@ -807,7 +807,24 @@ export default function App() {
                       }}
                     >
                       <div>
-                        <span className="iid">&amp;{epic.iid}</span>{" "}
+                        <button
+                          type="button"
+                          className="iid"
+                          title={t("epic.openInGitLab")}
+                          aria-label={t("epic.openInGitLabWithIid", {
+                            iid: epic.iid,
+                          })}
+                          onClick={() => {
+                            if (epic.webUrl) {
+                              openUrl(epic.webUrl).catch((e) =>
+                                setError(errorText(t, e)),
+                              );
+                            }
+                          }}
+                          disabled={!epic.webUrl}
+                        >
+                          &amp;{epic.iid}
+                        </button>{" "}
                         {epic.title}
                       </div>
                       {mrs[epic.iid] && (

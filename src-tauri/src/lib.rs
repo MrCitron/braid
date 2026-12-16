@@ -24,6 +24,8 @@ use workspace::{LocalRepoInfo, OpenReport, RepoReport};
 struct AppState {
     terminal: String,
     terminal_path: Option<String>,
+    harness: String,
+    harness_command: Option<String>,
     /// UI language chosen by the user (`None` until they pick one).
     language: Option<String>,
     /// Application ID of the user's GitLab OAuth application (`None` until configured).
@@ -41,6 +43,8 @@ fn state(app: &AppHandle) -> AppState {
         projects: settings.project_dirs.iter().map(|d| project::read(d)).collect(),
         terminal: settings.terminal,
         terminal_path: settings.terminal_path,
+        harness: settings.harness,
+        harness_command: settings.harness_command,
         language: settings.language,
         oauth_client_id: settings.oauth_client_id,
         oauth_redirect_uri: config::redirect_uri(),
@@ -84,11 +88,24 @@ fn set_preferences(
     app: AppHandle,
     terminal: String,
     terminal_path: Option<String>,
+    harness: String,
+    harness_command: Option<String>,
     language: Option<String>,
 ) -> Result<AppState, String> {
+    if !["claude", "opencode", "custom"].contains(&harness.as_str()) {
+        return Err(coded_with(
+            "errors.unknownHarness",
+            json!({ "harness": harness }),
+        ));
+    }
+    let harness_command = harness_command
+        .map(|cmd| cmd.trim().to_string())
+        .filter(|cmd| !cmd.is_empty());
     let mut settings = settings::load(&app);
     settings.terminal = terminal;
     settings.terminal_path = terminal_path;
+    settings.harness = harness;
+    settings.harness_command = harness_command;
     settings.language = language;
     settings::save(&app, &settings)?;
     Ok(state(&app))

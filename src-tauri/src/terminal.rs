@@ -5,7 +5,7 @@ use tokio::process::Command;
 use crate::{error::{coded, coded_with}, settings::Settings};
 use serde_json::json;
 
-fn sh_quote(s: &str) -> String {
+pub(crate) fn sh_quote(s: &str) -> String {
     format!("'{}'", s.replace('\'', r"'\''"))
 }
 

@@ -706,6 +706,19 @@ button.nav:hover:not(:disabled) {
   font-weight: 600;
 }
 
+button.iid {
+  display: inline;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  font: inherit;
+}
+
+button.iid:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
 button.add {
   display: inline-flex;
   align-items: center;

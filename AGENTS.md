@@ -7,7 +7,7 @@ Guidance for AI coding agents (Claude Code, opencode, Codex, Cursor...) working 
 A desktop application (Tauri 2: Rust backend + React/TypeScript UI, macOS on Apple silicon first; Intel is not supported) to work on several tasks in parallel on multi-repo projects with AI agents.
 
 - It lists the Epics of a GitLab group as a kanban board.
-- Opening an Epic creates a local task directory with one git worktree per selected repo, then starts an AI coding agent (Claude Code) in an external terminal.
+- Opening an Epic creates a local task directory with one git worktree per selected repo, then starts an AI coding agent (Claude Code, OpenCode, or a custom command) in an external terminal.
 - The agent opens the merge requests, each one citing the Epic (`group&iid`).
 
 ## Commands
@@ -49,7 +49,7 @@ There is no test suite yet: before finishing a change, run `npx tsc --noEmit` an
 - UI texts are localized in `src/i18n.tsx`. English is the source language. The `fr` dictionary is typed `Record<Key, string>`, so a missing key fails type-checking. Never hardcode a user-visible string in a component.
 - Plural keys use the `_one` / `_other` suffixes; parameters use `{name}`.
 - Backend errors meant for the user are returned as `i18n:<key>[:<json args>]` (see `error.rs`) and translated by `errorText()`. Technical errors (git, GitLab) stay plain English.
-- `CONTEXT.md` and `CLAUDE.md` generated inside each task are always in English, because the agent reads them.
+- `CONTEXT.md` and `CLAUDE.md` / `AGENTS.md` generated inside each task are always in English, because the agent reads them.
 
 ### GitLab
 - The board columns are the scoped labels `status::backlog`, `status::in-progress`, `status::testing`, `status::done`. **These labels are never translated**, whatever the UI language: they are stored in GitLab.

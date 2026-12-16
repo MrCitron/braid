@@ -26,6 +26,8 @@ export interface Project {
 export interface AppState {
   terminal: "iterm2" | "terminal" | "custom";
   terminalPath: string | null;
+  harness: "claude" | "opencode" | "custom";
+  harnessCommand: string | null;
   /** UI language chosen by the user, `null` until they pick one. */
   language: string | null;
   /** Application ID of the user's GitLab OAuth application, `null` until configured. */

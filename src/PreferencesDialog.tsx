@@ -11,12 +11,16 @@ interface Props {
   onCancel: () => void;
 }
 
-/** Application-wide preferences: UI language and the terminal used to open an Epic. */
+/** Application-wide preferences: UI language, terminal and AI agent used to open an Epic. */
 export default function PreferencesDialog({ state, onDone, onCancel }: Props) {
   const { t, language: currentLanguage, setLanguage } = useI18n();
   const [language, setDraftLanguage] = useState<Language>(currentLanguage);
   const [terminal, setTerminal] = useState(state.terminal);
   const [terminalPath, setTerminalPath] = useState(state.terminalPath ?? "");
+  const [harness, setHarness] = useState(state.harness);
+  const [harnessCommand, setHarnessCommand] = useState(
+    state.harnessCommand ?? "",
+  );
   const [clientId, setClientId] = useState(state.oauthClientId ?? "");
   const [error, setError] = useState<unknown>(null);
 
@@ -33,6 +37,8 @@ export default function PreferencesDialog({ state, onDone, onCancel }: Props) {
       let next = await invoke<AppState>("set_preferences", {
         terminal,
         terminalPath: terminalPath || null,
+        harness,
+        harnessCommand: harnessCommand.trim() || null,
         language,
       });
       if (clientId.trim() !== (state.oauthClientId ?? "")) {
@@ -90,6 +96,31 @@ export default function PreferencesDialog({ state, onDone, onCancel }: Props) {
               <button onClick={pickTerminal}>{t("prefs.browse")}</button>
             </div>
             <small>{t("prefs.terminalHint")}</small>
+          </label>
+        )}
+
+        <label>
+          {t("prefs.harness")}
+          <select
+            value={harness}
+            onChange={(e) => setHarness(e.target.value as AppState["harness"])}
+          >
+            <option value="claude">Claude Code</option>
+            <option value="opencode">OpenCode</option>
+            <option value="custom">{t("prefs.harnessCustom")}</option>
+          </select>
+        </label>
+
+        {harness === "custom" && (
+          <label>
+            {t("prefs.harnessCommand")}
+            <input
+              value={harnessCommand}
+              onChange={(e) => setHarnessCommand(e.target.value)}
+              placeholder={t("prefs.harnessPlaceholder")}
+              spellCheck={false}
+            />
+            <small>{t("prefs.harnessHint")}</small>
           </label>
         )}
 

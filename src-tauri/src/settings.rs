@@ -13,6 +13,12 @@ pub struct Settings {
     /// Path of the application or binary, for `custom`.
     #[serde(default)]
     pub terminal_path: Option<String>,
+    /// `claude`, `opencode` or `custom`.
+    #[serde(default = "default_harness")]
+    pub harness: String,
+    /// Command (or template containing `{prompt}`) for `custom`.
+    #[serde(default)]
+    pub harness_command: Option<String>,
     /// Directories of the known projects.
     #[serde(default)]
     pub project_dirs: Vec<String>,
@@ -30,11 +36,17 @@ fn default_terminal() -> String {
     "iterm2".into()
 }
 
+fn default_harness() -> String {
+    "claude".into()
+}
+
 impl Default for Settings {
     fn default() -> Self {
         Self {
             terminal: default_terminal(),
             terminal_path: None,
+            harness: default_harness(),
+            harness_command: None,
             project_dirs: Vec::new(),
             active_dir: None,
             language: None,
