@@ -23,7 +23,18 @@ The workflow, in order:
 - builds the tagged source on a macOS Apple silicon runner (Intel Macs are not supported);
 - creates the GitHub release with the changelog entry as its body.
 
-The workflow needs repository write permission and only runs on the default branch. If `main` is protected, allow GitHub Actions to push to it.
+The workflow needs repository write permission and only runs on the default branch. If `main` is protected against direct pushes from GitHub Actions, prepare the release commit locally and push an annotated `vMAJOR.MINOR.PATCH` tag instead:
+
+```sh
+node scripts/release.mjs --version v0.2.0
+git add CHANGELOG.md package.json package-lock.json src-tauri/Cargo.toml src-tauri/Cargo.lock src-tauri/tauri.conf.json
+git commit -m "chore: prepare release 0.2.0"
+git push origin main
+git tag -a v0.2.0 -m v0.2.0
+git push origin v0.2.0
+```
+
+Pushing the tag triggers the `build` and `github-release` jobs directly.
 
 ## Notes
 
